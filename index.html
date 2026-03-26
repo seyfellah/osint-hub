@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSINT Hub - Intelligence Toolkit</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-crosshairs"></i>
+      <span>OSINT Hub</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="#" class="nav-item" data-page="ip-lookup"><i class="fas fa-network-wired"></i> IP / Domain Lookup</a>
+      <a href="#" class="nav-item" data-page="phone-lookup"><i class="fas fa-phone"></i> Phone Lookup</a>
+      <a href="#" class="nav-item" data-page="email-lookup"><i class="fas fa-envelope"></i> Email Lookup</a>
+      <a href="#" class="nav-item" data-page="whois"><i class="fas fa-globe"></i> WHOIS</a>
+      <a href="#" class="nav-item" data-page="geo-ip"><i class="fas fa-map-marker-alt"></i> GeoIP</a>
+      <a href="#" class="nav-item" data-page="malware"><i class="fas fa-bug"></i> Malware / URL Check</a>
+      <a href="#" class="nav-item" data-page="breach"><i class="fas fa-user-secret"></i> Breach / Leaks</a>
+      <a href="#" class="nav-item" data-page="crypto"><i class="fab fa-bitcoin"></i> Crypto Address</a>
+      <a href="#" class="nav-item" data-page="flights"><i class="fas fa-plane"></i> Flights</a>
+      <a href="#" class="nav-item" data-page="names"><i class="fas fa-user"></i> Names Analysis</a>
+      <a href="#" class="nav-item" data-page="cve"><i class="fas fa-shield-alt"></i> CVE Lookup</a>
+      <a href="#" class="nav-item" data-page="archive"><i class="fas fa-archive"></i> Web Archive</a>
+      <a href="#" class="nav-item" data-page="api-keys"><i class="fas fa-key"></i> API Keys</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span>Powered by <a href="https://github.com/cipher387/API-s-for-OSINT" target="_blank">cipher387 APIs</a></span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content" id="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="status-dot"></span>
+        <span class="status-text">Online</span>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-wrapper">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h1><i class="fas fa-crosshairs"></i> OSINT Hub</h1>
+            <p>Open Source Intelligence Toolkit powered by 50+ APIs. Choose a tool from the sidebar.</p>
+          </div>
+          <div class="welcome-stats">
+            <div class="stat-card"><span class="stat-num">50+</span><span class="stat-label">APIs</span></div>
+            <div class="stat-card"><span class="stat-num">13</span><span class="stat-label">Tools</span></div>
+            <div class="stat-card"><span class="stat-num">FREE</span><span class="stat-label">Core APIs</span></div>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <div class="tool-card" data-target="ip-lookup"><i class="fas fa-network-wired"></i><h3>IP / Domain</h3><p>Shodan, Censys, BGPView, FullHunt, Netlas</p></div>
+          <div class="tool-card" data-target="phone-lookup"><i class="fas fa-phone"></i><h3>Phone Lookup</h3><p>Numverify, Veriphone, Twilio</p></div>
+          <div class="tool-card" data-target="email-lookup"><i class="fas fa-envelope"></i><h3>Email Lookup</h3><p>EVA, Kickbox, Mailboxlayer, FachaAPI</p></div>
+          <div class="tool-card" data-target="whois"><i class="fas fa-globe"></i><h3>WHOIS</h3><p>WhoisXMLApi, IPtoWhois, WhoisFreaks</p></div>
+          <div class="tool-card" data-target="geo-ip"><i class="fas fa-map-marker-alt"></i><h3>GeoIP</h3><p>ip-api, ipgeolocation.io, ipstack</p></div>
+          <div class="tool-card" data-target="malware"><i class="fas fa-bug"></i><h3>Malware Check</h3><p>VirusTotal, AbuseIPDB, URLScan</p></div>
+          <div class="tool-card" data-target="breach"><i class="fas fa-user-secret"></i><h3>Breach Lookup</h3><p>BreachDirectory, LeakLookup, HIBP</p></div>
+          <div class="tool-card" data-target="crypto"><i class="fab fa-bitcoin"></i><h3>Crypto</h3><p>Etherscan, BTC.com, Bitcoinabuse</p></div>
+          <div class="tool-card" data-target="flights"><i class="fas fa-plane"></i><h3>Flights</h3><p>OpenSky, AviationStack, FachaAPI</p></div>
+          <div class="tool-card" data-target="names"><i class="fas fa-user"></i><h3>Names Analysis</h3><p>Genderize, Agify, Nationalize</p></div>
+          <div class="tool-card" data-target="cve"><i class="fas fa-shield-alt"></i><h3>CVE Lookup</h3><p>NVD, OpenCVE, Vulners, KEVin</p></div>
+          <div class="tool-card" data-target="archive"><i class="fas fa-archive"></i><h3>Web Archive</h3><p>Wayback Machine, Archive.it</p></div>
+        </div>
+      </section>
+
+      <!-- IP LOOKUP -->
+      <section class="page" id="page-ip-lookup">
+        <div class="page-header"><h2><i class="fas fa-network-wired"></i> IP / Domain Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="ipInput" placeholder="Enter IP address or domain (e.g. 8.8.8.8 or example.com)" />
+            <button onclick="lookupIP()"><i class="fas fa-search"></i> Lookup</button>
+          </div>
+          <div class="api-tabs">
+            <button class="tab-btn active" data-api="ipquery" onclick="setIPTab(this,'ipquery')">IPQuery.io</button>
+            <button class="tab-btn" data-api="bgpview" onclick="setIPTab(this,'bgpview')">BGPView</button>
+            <button class="tab-btn" data-api="domainsdb" onclick="setIPTab(this,'domainsdb')">DomainsDB</button>
+          </div>
+          <div id="ip-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://ipquery.io" target="_blank" class="api-badge free">IPQuery.io FREE</a>
+            <a href="https://bgpview.docs.apiary.io" target="_blank" class="api-badge free">BGPView FREE</a>
+            <a href="https://domainsdb.info" target="_blank" class="api-badge free">DomainsDB FREE</a>
+            <a href="https://developer.shodan.io" target="_blank" class="api-badge paid">Shodan PAID</a>
+            <a href="https://censys.io/api" target="_blank" class="api-badge free">Censys Partly FREE</a>
+            <a href="https://api-docs.fullhunt.io" target="_blank" class="api-badge free">FullHunt Partly FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHONE LOOKUP -->
+      <section class="page" id="page-phone-lookup">
+        <div class="page-header"><h2><i class="fas fa-phone"></i> Phone Number Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="phoneInput" placeholder="Enter phone number with country code (e.g. +14158586273)" />
+            <button onclick="lookupPhone()"><i class="fas fa-search"></i> Lookup</button>
+          </div>
+          <div class="settings-row">
+            <label>Numverify API Key: <input type="password" id="numverifyKey" placeholder="Your API key..." /></label>
+          </div>
+          <div id="phone-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://numverify.com" target="_blank" class="api-badge free">Numverify 250 FREE</a>
+            <a href="https://veriphone.io" target="_blank" class="api-badge free">Veriphone 1000/mo FREE</a>
+            <a href="https://www.twilio.com/docs/lookup/api" target="_blank" class="api-badge paid">Twilio PAID</a>
+            <a href="https://www.plivo.com/lookup/" target="_blank" class="api-badge paid">Plivo PAID</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMAIL LOOKUP -->
+      <section class="page" id="page-email-lookup">
+        <div class="page-header"><h2><i class="fas fa-envelope"></i> Email Lookup & Verification</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="email" id="emailInput" placeholder="Enter email address (e.g. user@example.com)" />
+            <button onclick="lookupEmail()"><i class="fas fa-search"></i> Check</button>
+          </div>
+          <div class="api-tabs">
+            <button class="tab-btn active" data-api="eva" onclick="setEmailTab(this,'eva')">EVA (Free)</button>
+            <button class="tab-btn" data-api="kickbox" onclick="setEmailTab(this,'kickbox')">Kickbox (Free)</button>
+            <button class="tab-btn" data-api="facha" onclick="setEmailTab(this,'facha')">FachaAPI (Temp check)</button>
+          </div>
+          <div id="email-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://eva.pingutil.com" target="_blank" class="api-badge free">EVA FREE</a>
+            <a href="https://open.kickbox.com" target="_blank" class="api-badge free">Kickbox FREE</a>
+            <a href="https://api.facha.dev" target="_blank" class="api-badge free">FachaAPI FREE</a>
+            <a href="https://mailboxlayer.com" target="_blank" class="api-badge free">Mailboxlayer 100 FREE</a>
+            <a href="https://emailcrawlr.com" target="_blank" class="api-badge free">EmailCrawlr 200 FREE</a>
+            <a href="https://www.osint.industries" target="_blank" class="api-badge paid">OSINT Industries</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHOIS -->
+      <section class="page" id="page-whois">
+        <div class="page-header"><h2><i class="fas fa-globe"></i> WHOIS Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="whoisInput" placeholder="Enter domain (e.g. google.com)" />
+            <button onclick="lookupWhois()"><i class="fas fa-search"></i> Lookup</button>
+          </div>
+          <div id="whois-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://www.ip2whois.com/developers-api" target="_blank" class="api-badge free">IP2Whois 500/mo FREE</a>
+            <a href="https://whois.whoisxmlapi.com" target="_blank" class="api-badge free">WhoisXMLApi 500/mo FREE</a>
+            <a href="https://whoisfreaks.com" target="_blank" class="api-badge paid">WhoisFreaks PAID</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GEO IP -->
+      <section class="page" id="page-geo-ip">
+        <div class="page-header"><h2><i class="fas fa-map-marker-alt"></i> GeoIP Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="geoipInput" placeholder="Enter IP address (e.g. 1.1.1.1)" />
+            <button onclick="lookupGeoIP()"><i class="fas fa-search"></i> Locate</button>
+          </div>
+          <div id="geoip-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+          <div id="map-container"></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://ip-api.com" target="_blank" class="api-badge free">ip-api FREE</a>
+            <a href="https://ipgeolocation.io" target="_blank" class="api-badge free">ipgeolocation.io 30k/mo FREE</a>
+            <a href="https://ipstack.com" target="_blank" class="api-badge free">ipstack FREE</a>
+            <a href="https://ipinfodb.com/api" target="_blank" class="api-badge free">IPInfoDB FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MALWARE -->
+      <section class="page" id="page-malware">
+        <div class="page-header"><h2><i class="fas fa-bug"></i> Malware / URL Reputation Check</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="malwareInput" placeholder="Enter URL, IP or domain (e.g. http://evil.com)" />
+            <button onclick="checkMalware()"><i class="fas fa-shield-alt"></i> Check</button>
+          </div>
+          <div class="api-tabs">
+            <button class="tab-btn active" data-api="urlscan" onclick="setMalwareTab(this,'urlscan')">URLScan.io</button>
+            <button class="tab-btn" data-api="abuseipdb" onclick="setMalwareTab(this,'abuseipdb')">AbuseIPDB</button>
+          </div>
+          <div class="settings-row">
+            <label>URLScan API Key: <input type="password" id="urlscanKey" placeholder="Optional for public scans..." /></label>
+            <label>AbuseIPDB Key: <input type="password" id="abuseipdbKey" placeholder="Required..." /></label>
+          </div>
+          <div id="malware-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://urlscan.io/about-api/" target="_blank" class="api-badge free">URLScan.io FREE</a>
+            <a href="https://docs.abuseipdb.com" target="_blank" class="api-badge free">AbuseIPDB FREE</a>
+            <a href="https://developers.virustotal.com/reference" target="_blank" class="api-badge free">VirusTotal FREE</a>
+            <a href="https://otx.alienvault.com/api" target="_blank" class="api-badge free">AlienVault OTX FREE</a>
+            <a href="https://phisherman.gg" target="_blank" class="api-badge free">Phisherman FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BREACH -->
+      <section class="page" id="page-breach">
+        <div class="page-header"><h2><i class="fas fa-user-secret"></i> Breach & Leak Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="breachInput" placeholder="Enter email or domain (e.g. user@example.com)" />
+            <button onclick="checkBreach()"><i class="fas fa-search"></i> Check Breaches</button>
+          </div>
+          <div class="api-tabs">
+            <button class="tab-btn active" data-api="breachdirectory" onclick="setBreachTab(this,'breachdirectory')">BreachDirectory</button>
+            <button class="tab-btn" data-api="hibp" onclick="setBreachTab(this,'hibp')">HaveIBeenPwned</button>
+          </div>
+          <div class="settings-row">
+            <label>HIBP API Key: <input type="password" id="hibpKey" placeholder="$3.50/month - required for HIBP..." /></label>
+            <label>BreachDir Key: <input type="password" id="breachdirKey" placeholder="Free API key..." /></label>
+          </div>
+          <div id="breach-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://breachdirectory.com" target="_blank" class="api-badge free">BreachDirectory FREE</a>
+            <a href="https://haveibeenpwned.com/API/v3" target="_blank" class="api-badge paid">HIBP $3.50/mo</a>
+            <a href="https://leak-lookup.com/api" target="_blank" class="api-badge free">LeekLookup 10 FREE</a>
+            <a href="https://psbdmp.ws/api" target="_blank" class="api-badge paid">Pastebin/LeakPeek PAID</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRYPTO -->
+      <section class="page" id="page-crypto">
+        <div class="page-header"><h2><i class="fab fa-bitcoin"></i> Crypto Address Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <select id="cryptoType">
+              <option value="btc">Bitcoin (BTC)</option>
+              <option value="eth">Ethereum (ETH)</option>
+            </select>
+            <input type="text" id="cryptoInput" placeholder="Enter wallet address..." />
+            <button onclick="lookupCrypto()"><i class="fas fa-search"></i> Lookup</button>
+          </div>
+          <div id="crypto-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://btc.com/btc/adapter?type=api-doc" target="_blank" class="api-badge free">BTC.com FREE</a>
+            <a href="https://etherscan.io/apis" target="_blank" class="api-badge free">Etherscan FREE</a>
+            <a href="https://www.bitcoinabuse.com/api-docs" target="_blank" class="api-badge free">Bitcoinabuse FREE</a>
+            <a href="https://www.bitcoinwhoswho.com/api" target="_blank" class="api-badge free">BitcoinWhoswho FREE</a>
+            <a href="https://www.walletlabels.xyz/docs" target="_blank" class="api-badge free">WalletLabels FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLIGHTS -->
+      <section class="page" id="page-flights">
+        <div class="page-header"><h2><i class="fas fa-plane"></i> Flight Tracking</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="flightInput" placeholder="Enter ICAO24 hex or callsign (e.g. 3c6444)" />
+            <button onclick="trackFlight()"><i class="fas fa-search"></i> Track</button>
+          </div>
+          <div class="api-tabs">
+            <button class="tab-btn active" data-api="opensky" onclick="setFlightTab(this,'opensky')">OpenSky (Free)</button>
+            <button class="tab-btn" data-api="aviationstack" onclick="setFlightTab(this,'aviationstack')">AviationStack</button>
+          </div>
+          <div class="settings-row">
+            <label>AviationStack Key: <input type="password" id="aviationstackKey" placeholder="Free tier available..." /></label>
+          </div>
+          <div id="flight-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://opensky-network.org/apidoc/index.html" target="_blank" class="api-badge free">OpenSky FREE</a>
+            <a href="https://aviationstack.com" target="_blank" class="api-badge free">AviationStack FREE tier</a>
+            <a href="https://docs.aviationapi.com" target="_blank" class="api-badge free">AviationAPI FREE</a>
+            <a href="https://api.facha.dev" target="_blank" class="api-badge free">FachaAPI FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAMES -->
+      <section class="page" id="page-names">
+        <div class="page-header"><h2><i class="fas fa-user"></i> Names Analysis</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="nameInput" placeholder="Enter a first name (e.g. Alice)" />
+            <button onclick="analyzeName()"><i class="fas fa-search"></i> Analyze</button>
+          </div>
+          <div id="name-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://genderize.io" target="_blank" class="api-badge free">Genderize.io 1000/day FREE</a>
+            <a href="https://agify.io" target="_blank" class="api-badge free">Agify.io 1000/day FREE</a>
+            <a href="https://nationalize.io" target="_blank" class="api-badge free">Nationalize.io 1000/day FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CVE LOOKUP -->
+      <section class="page" id="page-cve">
+        <div class="page-header"><h2><i class="fas fa-shield-alt"></i> CVE Vulnerability Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="cveInput" placeholder="Enter CVE ID (e.g. CVE-2021-44228)" />
+            <button onclick="lookupCVE()"><i class="fas fa-search"></i> Search</button>
+          </div>
+          <div id="cve-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" class="api-badge free">NVD (NIST) FREE</a>
+            <a href="https://docs.opencve.io/api/cve/" target="_blank" class="api-badge free">OpenCVE FREE</a>
+            <a href="https://kevin.gtfkd.com" target="_blank" class="api-badge free">KEVin API FREE</a>
+            <a href="https://vulners.com" target="_blank" class="api-badge free">Vulners FREE personal</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCHIVE -->
+      <section class="page" id="page-archive">
+        <div class="page-header"><h2><i class="fas fa-archive"></i> Web Archive Lookup</h2></div>
+        <div class="tool-box">
+          <div class="input-row">
+            <input type="text" id="archiveInput" placeholder="Enter URL (e.g. https://example.com)" />
+            <button onclick="checkArchive()"><i class="fas fa-search"></i> Check Archive</button>
+          </div>
+          <div id="archive-result" class="result-box"><span class="placeholder">Results will appear here...</span></div>
+        </div>
+        <div class="info-box">
+          <h4>Available APIs</h4>
+          <div class="api-list">
+            <a href="https://archive.org/help/wayback_api.php" target="_blank" class="api-badge free">Wayback Machine FREE</a>
+            <a href="https://arquivo.pt" target="_blank" class="api-badge free">Arquivo.pt FREE</a>
+            <a href="https://www.loc.gov/apis/" target="_blank" class="api-badge free">Library of Congress FREE</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- API KEYS MANAGER -->
+      <section class="page" id="page-api-keys">
+        <div class="page-header"><h2><i class="fas fa-key"></i> API Keys Manager</h2></div>
+        <div class="tool-box">
+          <p style="color:#aaa;margin-bottom:20px;">Store your API keys locally (saved in browser localStorage). Never sent to any server.</p>
+          <div class="api-keys-grid">
+            <div class="key-entry">
+              <label>VirusTotal API Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-virustotal" placeholder="VT API Key..." />
+                <button onclick="saveKey('virustotal')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>Numverify API Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-numverify" placeholder="Numverify API Key..." />
+                <button onclick="saveKey('numverify')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>HaveIBeenPwned Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-hibp" placeholder="HIBP API Key..." />
+                <button onclick="saveKey('hibp')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>AbuseIPDB Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-abuseipdb" placeholder="AbuseIPDB Key..." />
+                <button onclick="saveKey('abuseipdb')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>AviationStack Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-aviationstack" placeholder="AviationStack Key..." />
+                <button onclick="saveKey('aviationstack')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>URLScan.io Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-urlscan" placeholder="URLScan Key..." />
+                <button onclick="saveKey('urlscan')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>Etherscan Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-etherscan" placeholder="Etherscan Key..." />
+                <button onclick="saveKey('etherscan')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+            <div class="key-entry">
+              <label>Shodan API Key</label>
+              <div class="key-input-row">
+                <input type="password" id="key-shodan" placeholder="Shodan Key..." />
+                <button onclick="saveKey('shodan')"><i class="fas fa-save"></i></button>
+              </div>
+            </div>
+          </div>
+          <div id="key-status" class="result-box" style="min-height:50px;"></div>
+        </div>
+        <div class="info-box">
+          <h4>Key Validation Resources</h4>
+          <div class="api-list">
+            <a href="https://github.com/streaak/keyhacks" target="_blank" class="api-badge free">KeyHacks GitHub</a>
+            <a href="https://api-guesser.netlify.app/" target="_blank" class="api-badge free">API Guesser</a>
+            <a href="https://github.com/daffainfo/all-about-apikey" target="_blank" class="api-badge free">All About APIKey</a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end page-wrapper -->
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
